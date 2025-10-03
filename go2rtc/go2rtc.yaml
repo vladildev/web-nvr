@@ -1,0 +1,35 @@
+streams:
+  23_primary:
+    - rtsp://admin:v2thermique%40@10.46.0.4:554/cam/realmonitor?channel=4&subtype=0
+  23_secondary:
+    - rtsp://admin:v2thermique%40@10.46.0.4:554/cam/realmonitor?channel=4&subtype=1
+  18_primary:
+    - rtsp://root:stbartpe@192.168.87.32:554/axis-media/media.amp
+  21_primary:
+    - rtsp://root:montsapey@192.168.83.20:554/axis-media/media.amp
+  19_primary:
+    - rtsp://thierry:Jeep%4038500@10.45.1.207:554/cam/realmonitor?channel=1&subtype=0
+  19_secondary:
+    - rtsp://thierry:Jeep%4038500@10.45.1.207:554/cam/realmonitor?channel=1&subtype=1
+  20_primary:
+    - rtsp://thierry:Jeep%4038500@10.45.1.207:554/cam/realmonitor?channel=2&subtype=0
+  20_secondary:
+    - rtsp://thierry:Jeep%4038500@10.45.1.207:554/cam/realmonitor?channel=2&subtype=1
+  15_primary:
+    - rtsp://admin:Jeep%4038500@10.45.1.231:554/cam/realmonitor?channel=1&subtype=0
+  15_secondary:
+    - rtsp://admin:Jeep%4038500@10.45.1.231:554/cam/realmonitor?channel=1&subtype=1
+  22_primary:
+    - rtsp://admin:v2thermique%40@10.46.0.4:554/cam/realmonitor?channel=2&subtype=0
+  22_secondary:
+    - rtsp://admin:v2thermique%40@10.46.0.4:554/cam/realmonitor?channel=2&subtype=1
+
+api:
+  listen: ":1984"
+  base_path: "/go2rtc"
+  origin: "*"
+
+webrtc:
+  listen: ":8555"
+  candidates:
+    - ":8555"

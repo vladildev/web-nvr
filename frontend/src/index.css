@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 215 33% 96%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 196 100% 36%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 47 100% 50%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 196 100% 36%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 214 32% 90%;
+    --input: 214 32% 90%;
+    --ring: 196 100% 36%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 196 100% 36%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 223 47% 20%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 223 47% 20%;
+    --sidebar-ring: 196 100% 36%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 0 0% 95%;
+
+    --card: 222 47% 14%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 196 100% 45%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 47 100% 50%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 223 47% 20%;
+    --muted-foreground: 215 20% 70%;
+
+    --accent: 223 47% 20%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 223 47% 20%;
+    --input: 223 47% 20%;
+    --ring: 196 100% 45%;
+  }
+  /* Cacher la scrollbar sur tous les navigateurs */
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom classes for our application */
+@layer components {
+  .camera-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4;
+  }
+
+  .camera-card {
+    @apply bg-card rounded-lg overflow-hidden shadow-lg transition-all duration-200 hover:ring-2 hover:ring-primary;
+  }
+
+  .camera-offline {
+    @apply bg-destructive/20 border border-destructive/40;
+  }
+
+  .camera-snapshot {
+    @apply w-full h-48 object-cover bg-black;
+  }
+
+  .camera-loading {
+    @apply animate-pulse;
+  }
+
+  /* Mapbox custom styles */
+  .mapboxgl-popup {
+    @apply max-w-[300px];
+  }
+
+  .mapboxgl-popup-content {
+    @apply p-4 rounded-lg shadow-lg border border-border bg-card text-foreground;
+  }
+
+  .mapboxgl-popup-close-button {
+    @apply text-lg text-muted-foreground hover:text-foreground;
+  }
+
+  .site-marker {
+    @apply rounded-full bg-primary text-center text-white flex items-center justify-center font-bold cursor-pointer;
+  }
+}

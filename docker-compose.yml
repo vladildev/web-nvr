@@ -1,0 +1,90 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      args:
+        - http_proxy=${PROXY:-}
+        - https_proxy=${PROXY:-}
+        - no_proxy=${NO_PROXY:-go2rtc,localhost}
+    container_name: backend
+    environment:
+      - TZ=${TZ}
+      - DATABASE_URL=${DATABASE_URL}
+      - DEFAULT_ADMIN_LOGIN=${DEFAULT_ADMIN_LOGIN}
+      - DEFAULT_ADMIN_PASSWORD=${DEFAULT_ADMIN_PASSWORD}
+      - MAX_TIME_CACHE_MULTIVUE=${MAX_TIME_CACHE_MULTIVUE}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
+      - ACCESS_TOKEN_EXPIRE_MINUTES=${ACCESS_TOKEN_EXPIRE_MINUTES}
+    expose:
+      - 8000
+    #ports:
+    #  - "8001:8000"
+    depends_on:
+      - mysql
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - http_proxy=${PROXY:-}
+        - https_proxy=${PROXY:-}
+        - no_proxy=${NO_PROXY:-go2rtc,localhost}
+    container_name: frontend
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - "./frontend:/app"
+    expose:
+      - 3000
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  go2rtc:
+    image: alexxit/go2rtc:1.9.9
+    container_name: go2rtc
+    expose:
+      - 1984
+    ports:
+    #  - "1985:1984"
+      - "8555:8555"
+    privileged: true
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - "./go2rtc/go2rtc.yaml:/config/go2rtc.yaml"
+    restart: unless-stopped
+
+  mysql:
+    image: mysql:latest
+    container_name: mysql
+    environment:
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - MYSQL_USER=${MYSQL_USER}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - TZ=${TZ}
+    expose:
+      - 3306
+    volumes:
+      - "./mysql/data:/var/lib/mysql"
+    restart: unless-stopped
+
+  proxy:
+    image: nginx:alpine
+    container_name: proxy
+    environment:
+      - SERVER_NAME=${SERVER_NAME}
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/certs:/etc/nginx/certs
+      #- ./nginx/.htpasswd:/etc/nginx/.htpasswd
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      - backend
+      - frontend
+      - go2rtc
+    restart: unless-stopped

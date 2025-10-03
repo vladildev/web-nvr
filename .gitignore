@@ -1,0 +1,57 @@
+# === Général ===
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.swp
+*.tmp
+
+# === VSCode / IDEs ===
+.vscode/
+.idea/
+*.code-workspace
+
+# === Python ===
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+env/
+
+# === Node.js ===
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# === Frontend build ===
+frontend/dist/
+frontend/.next/
+frontend/.turbo/
+
+# === Backend ===
+backend/.mypy_cache/
+backend/.pytest_cache/
+
+# === MySQL ===
+mysql/data/
+mysql/init.sql  # sauf si tu veux versionner
+
+# === Certificats ===
+nginx/certs/
+*.pem
+*.crt
+*.key
+*.htpasswd
+
+# === Docker ===
+*.pid
+*.sock
+docker-compose.override.yml
+
+# === Env ===
+.env
+.env.local
